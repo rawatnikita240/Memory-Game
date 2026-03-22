@@ -10,7 +10,7 @@ const Memory = () => {
 
 	useEffect(() => {
 		setCardsData(getCartoon(MAX_CARDS));
-	}, [MAX_CARDS]);
+	}, []);
 
 	const checkForMatch = (currentCardId) => {
 		if (cardsData[currentCardId].name === cardsData[flippedCard].name) {
