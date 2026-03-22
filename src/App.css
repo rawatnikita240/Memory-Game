@@ -1,0 +1,99 @@
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: #c0cff7;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image:url(../public/game.jpg) ;
+}
+
+.App {
+	margin: 2rem;
+	text-align: center;
+}
+
+h1 {
+	color: #020612;
+}
+
+.game {
+	margin-top: 15px;
+	height: 90vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cards {
+	margin: auto;
+	display: grid;
+	grid-template-columns: repeat(4, 150px);
+	grid-gap: 20px;
+	place-content: center;
+}
+
+.card {
+	height: 200px;
+	width: 150px;
+	border: 8px solid #fff;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transform: rotateY(180deg);
+	animation: 3s flipCard linear;
+	transition: transform 0.5s;
+	background: url('../public/cartoon_card.png');
+	background-size: cover;
+}
+
+.card img {
+	height: 130px;
+	width: 130px;
+	visibility: hidden;
+	animation: 3s hideImage linear;
+}
+
+@keyframes flipCard {
+	0%,
+	70% {
+		transform: rotateY(0);
+		background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+	}
+	100% {
+		transform: rotateY(180deg);
+		background: url('../public/cartoon_card.png');
+		background-size: cover;
+	}
+}
+
+@keyframes hideImage {
+	0% {
+		visibility: visible;
+	}
+	75% {
+		visibility: hidden;
+	}
+}
+
+.card.flipped {
+	transform: rotate(0);
+	background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+}
+
+
+.card.flipped img {
+	visibility: visible;
+}
+
+.card.match {
+	background: #83da5f;
+}
+
+.card.mismatch {
+	background: #fa5f5f;
+}
